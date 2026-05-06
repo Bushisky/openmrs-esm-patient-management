@@ -86,6 +86,20 @@ export interface RegistrationConfig {
     registrationFormUuid: string | null;
   };
   freeTextFieldConceptUuid: string;
+  comEmrPatientLookup: {
+    enabled: boolean;
+    searchUrl: string;
+    searchTypeParam: string;
+    queryParam: string;
+    countryId: number;
+    districtId: number;
+    limit: number;
+    skip: number;
+    authorization: string;
+    client: string;
+    organizationId: string;
+    tenantId: string;
+  };
 }
 
 export const builtInSections: Array<SectionDefinition> = [
@@ -416,7 +430,74 @@ export const esmPatientRegistrationSchema = {
     _type: Type.ConceptUuid,
     _default: '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
   },
+  comEmrPatientLookup: {
+    enabled: {
+      _type: Type.Boolean,
+      _default: false,
+      _description: 'Whether to show the ComEMR patient lookup widget during new patient registration.',
+    },
+    searchUrl: {
+      _type: Type.String,
+      _default: '',
+      _description:
+        'The ComEMR lookup endpoint. It may be a relative path such as `/ws/rest/v1/comemr/patient-lookup` or an absolute URL.',
+    },
+    searchTypeParam: {
+      _type: Type.String,
+      _default: 'searchType',
+      _description: 'Query parameter name used to send the selected search type to the ComEMR lookup endpoint.',
+    },
+    queryParam: {
+      _type: Type.String,
+      _default: 'query',
+      _description: 'Query parameter name used to send the free-text lookup value to the ComEMR lookup endpoint.',
+    },
+    countryId: {
+      _type: Type.Number,
+      _default: 1,
+      _description: 'Country identifier sent to the ComEMR patient lookup endpoint.',
+    },
+    districtId: {
+      _type: Type.Number,
+      _default: 0,
+      _description: 'District identifier sent to the ComEMR patient lookup endpoint.',
+    },
+    limit: {
+      _type: Type.Number,
+      _default: 15,
+      _description: 'Maximum number of patient search results to request from ComEMR.',
+    },
+    skip: {
+      _type: Type.Number,
+      _default: 0,
+      _description: 'Number of initial patient search results to skip when querying ComEMR.',
+    },
+    authorization: {
+      _type: Type.String,
+      _default: '',
+      _description: 'Authorization header value used for the ComEMR patient lookup request.',
+    },
+    client: {
+      _type: Type.String,
+      _default: '',
+      _description: 'Client header value used for the ComEMR patient lookup request.',
+    },
+    organizationId: {
+      _type: Type.String,
+      _default: '',
+      _description: 'Organization identifier header value used for the ComEMR patient lookup request.',
+    },
+    tenantId: {
+      _type: Type.String,
+      _default: '',
+      _description: 'Tenant identifier header value used for the ComEMR patient lookup request.',
+    },
+  },
   _validators: [
+    validator(
+      (config: RegistrationConfig) => !config.comEmrPatientLookup.enabled || !!config.comEmrPatientLookup.searchUrl,
+      'If `comEmrPatientLookup.enabled` is true, `comEmrPatientLookup.searchUrl` must be configured.',
+    ),
     validator(
       (config: RegistrationConfig) =>
         !config.fieldDefinitions.some((d) => d.type === 'obs') || config.registrationObs.encounterTypeUuid !== null,

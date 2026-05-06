@@ -14,6 +14,7 @@ export interface PatientRegistrationContextProps {
   setCapturePhotoProps(value: SetStateAction<CapturePhotoProps>): void;
   setFieldTouched: FormikHelpers<FormValues>['setFieldTouched'];
   setFieldValue: FormikHelpers<FormValues>['setFieldValue'];
+  setValues: FormikHelpers<FormValues>['setValues'];
   setInitialFormValues?: React.Dispatch<SetStateAction<FormValues>>;
   validationSchema: ObjectSchema<any> | null;
   values: FormValues;

@@ -1,0 +1,91 @@
+@use '@carbon/layout';
+@use '@carbon/type';
+@use '@openmrs/esm-styleguide/src/vars' as *;
+
+.lookupContainer {
+  margin-bottom: layout.$spacing-07;
+}
+
+.heading {
+  @include type.type-style('productive-heading-03');
+  margin-bottom: layout.$spacing-03;
+}
+
+.helperText {
+  @include type.type-style('body-01');
+  display: block;
+  margin-bottom: layout.$spacing-05;
+  color: $text-02;
+}
+
+.lookupTile {
+  padding: layout.$spacing-05;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr) auto;
+  gap: layout.$spacing-05;
+  align-items: end;
+}
+
+.control {
+  min-width: 0;
+}
+
+.buttonRow {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+}
+
+.inlineLoading {
+  min-height: layout.$spacing-05;
+}
+
+.notification {
+  margin-top: layout.$spacing-05;
+}
+
+.results {
+  margin-top: layout.$spacing-05;
+  border-top: 1px solid $ui-03;
+}
+
+.resultRow {
+  display: flex;
+  justify-content: space-between;
+  gap: layout.$spacing-05;
+  align-items: center;
+  padding: layout.$spacing-05 0;
+  border-bottom: 1px solid $ui-03;
+}
+
+.resultText {
+  min-width: 0;
+}
+
+.resultTitle {
+  @include type.type-style('productive-heading-02');
+}
+
+.resultSubtitle {
+  @include type.type-style('body-01');
+  color: $text-02;
+  margin-top: layout.$spacing-02;
+}
+
+:global(.omrs-breakpoint-lt-tablet) {
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .resultRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .buttonRow {
+    width: 100%;
+  }
+}

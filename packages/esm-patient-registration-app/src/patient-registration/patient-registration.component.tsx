@@ -24,6 +24,7 @@ import { type CapturePhotoProps, type FormValues } from './patient-registration.
 import { type SavePatientForm, SavePatientTransactionManager } from './form-manager';
 import { useInitialAddressFieldValues, useInitialFormValues, usePatientUuidMap } from './patient-registration-hooks';
 import BeforeSavePrompt from './before-save-prompt.component';
+import { ComEmrPatientLookup } from './comemr-patient-lookup/comemr-patient-lookup.component';
 import styles from './patient-registration.scss';
 
 let exportedInitialFormValuesForTesting = {} as FormValues;
@@ -176,6 +177,7 @@ export const PatientRegistration: React.FC<PatientRegistrationProps> = ({ savePa
       inEditMode,
       setFieldValue: formikProps.setFieldValue,
       setFieldTouched: formikProps.setFieldTouched,
+      setValues: formikProps.setValues,
       setCapturePhotoProps,
       currentPhoto: photo?.imageSrc,
       isOffline,
@@ -247,6 +249,7 @@ export const PatientRegistration: React.FC<PatientRegistrationProps> = ({ savePa
             {/* Registration Form */}
             <div className={styles.infoGrid}>
               <PatientRegistrationContextProvider value={createContextValue(props)}>
+                {!inEditMode && <ComEmrPatientLookup />}
                 {sections.map((section, index) => (
                   <SectionWrapper
                     key={`registration-section-${section.id}`}
