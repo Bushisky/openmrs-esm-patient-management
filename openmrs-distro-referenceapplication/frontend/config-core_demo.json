@@ -1,0 +1,34 @@
+{
+  "@openmrs/esm-patient-chart-app": {
+    "restrictByVisitLocationTag": true,
+    "showUpcomingAppointments": true,
+    "extensionSlots": {
+      "action-menu-patient-chart-items-slot": {
+        "order": ["order-basket-action-menu"]
+      }
+    }
+  },
+  "@openmrs/esm-ward-app": {
+    "extensionSlots": {
+      "action-menu-ward-patient-items-slot": {
+        "add": ["order-basket-action-menu"]
+      }
+    }
+  },
+  "@openmrs/esm-patient-registration-app": {
+    "comEmrPatientLookup": {
+      "enabled": true,
+      "searchUrl": "/openmrs/spice-service/patient/search",
+      "searchTypeParam": "searchType",
+      "queryParam": "query",
+      "countryId": "11",
+      "authorization": "eyJlbmMiOiJBMTI4R0NNIiwiYWxnIjoiUlNBLU9BRVAtMjU2In0.onJL1Ieb_cjY85GZ09zEIaGXR-I3uDGudZEXoJuLqs65lKHBfjpInslZB_aTdEnzdvjq9B2CCtaUeqBRdgSDOV3UdPGD8UZgz6a-C0hA6tAmG4v7ZCdsDYmAkPRWHav-rb7GcOe0pU1LAlPfPeZw6SF4awpqkJkzc1Csqv2kPLkW15W8VIrluDhtq1QGqTLXAAlOZ0SXOk77v9BVpZUxDCod0xZ7OVhf-iflH280uhb_fdhNoAV5CgsqW1c0Sqnyc_wW6ziQahQlXu77ij5CPdMRUtRZ_QrcYy2hVZ9Cs2-jFLfKR6a8jimCiFZbHIIgA9vQftHGfyEE0z5UquhSew.T6QtmqizHFf1neiW.M1PyrfuKsaNIY10EJ88NX7Dfg1CzhHPEc3JkEezVkelGPZRur2v1Xo3UZjgMkPvj7Oc_FxcdG8X-xQpBy6_vUuVtxvPASy8jvJEfYBuDQJbqfnt65yzemOlyUKNhTKvFQLLI4aLiquBiqKHwhh306T3KO2fcH-J14LK-HZi2mXirDYWMW4DX_t-xQFOICjVZB-eY6tJRAOUuRGMa5JJz74fjR6ZiZOmqI6YeBCuZRrY9dtridzrjLRKITpYcc9B_6h3WFaquYLtgGK36iYLCBR4teiRFBUt0oHbZCbbuMJOXrz3Q_Gk75ZaavrR08Ir0jVQkCaoUDtCHoYraqdKri9tdxqLsG74AcXdPql4CR1QcKNxf2NOSLP88_r6Vmh6V7Qta2B7cWLLJ7_H4JjpHQxhevyddc_nQOA6LQMh1AYtkH0MP61DkqMEmn3xGw2O3TBEvyIr85alJDlScqUO8fKekCjBCt0HhHF3JIPlu6jdW-hytHNVWIL6bAGdG_OpeRVIqIUtu7EqLjK4uG2PFRtr6pmQyTQYIwBRmPMOn4rpQKqMydqTkIc0KJyQnxmh07tW9LYpvJzZfZnggAJms0vvd1u2JUdGZl-rqf07JSlPtZe9EKMHWbKRQpxE_MEEG1JAgdSnLcuCDGFDE9TN01jGbyHZGKA3qBmCSQ7A8j1sQ-gjjpvzFVvqrZnu3S9Cl82qhlyTc6RWTGoB5a_uCY8cJhKig4seayfHsaCHPsbnq_zi2I8br8dt9Iq97NOa9V7XpuN_Vf4KXgE821YEYXXh1FZPBsnhQ7k8lv3kXqgEpYj3cADnbdk8TcLeGLMDH--SYSEFxnQ6IjoNsVw3aVtMi_0cMS1YVTighW1FG-QKhsmjThEQqSEW2cvWg8GcS9BpoBFbw8eURIkOghP4PTjODAfzRgy0whkX7qzvmRBgcqNeXMDGtkExfQhvz_T5AlZQMwJn5MUntU4aR_hHqHzN29YAJeVUxlVI-_CTbNuAzRasriAkehk5L54qjnVpRVOlMv8q-sFHh2toQp3ViibwXf9czdcIkyo6icCVhYD3hJqPcmfSw18EW74Kd9oPNsa4SMwgrUsLT0IfJliDZxqSE9b4RO-Zm7z7XyE34Jp9k1mg9JX_jBPcWZPJ3osclc8Azwr7HhVGUFAWjjGycQcTKZMjE7a3-rXe8j3EW7vPJkgtwG-4QIh7PFc-Z1KgV6f9_liUEG-onqQavLFsyJ4li5xmnnv-mzt1OJiuZlst73Vm1riOewgLSzaDuBf4Cl16OSVl85MpNw52of4IyOULc6Za5D6b-sd4Zwr_NnRcEC_oVDtA7qILr35Kii-O36dG9vdS98ymy5RhtB8RIl1Y-C9gMZhd_COLK-nm38A_c-gXBcNgC1Rw-qOOCGn98nFS87alC5qUMGK9wM36IIrmDM-ZZhXlrsBoblTbw2FPwI1FeE78Ff36fCMJOSKu3i3C2FCznYGD4Ksh_qMsVT7ZpNDyKUZIRef2Iz5WCZr_BCjmXvjvbjGN7U3xOdVm69BpIgWcb4W5PFM1ZCHRQN1pe83lNarBfVs7Fs2ewdkpIAYGzXrXt5luu.c1zn5-ltoOvaRBcSCZpfkw",
+      "client": "mob",
+      "organizationId": "11",
+      "tenantId": "1"
+    }
+  },
+  "@openmrs/esm-styleguide": {
+    "Brand color #1": "#005d5d"
+  }
+}

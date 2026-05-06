@@ -96,3 +96,6 @@ moduleName
 
 # vscode
 .vscode
+
+# accidental nested clone; keep out of parent repo
+openmrs-distro-referenceapplication/openmrs-distro-referenceapplication/
